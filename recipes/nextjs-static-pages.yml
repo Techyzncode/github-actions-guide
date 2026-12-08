@@ -1,0 +1,55 @@
+# Next.js (static export) → GitHub Pages
+# In next.config.js set:
+#   output: 'export'                  → `next build` writes plain HTML to out/
+#   images: { unoptimized: true }     → no image server needed
+#   basePath: '/<repo-name>'          → Pages serves from a sub-path
+# Needs SSR, API routes or middleware? Use Vercel instead (see "Where to host").
+
+name: Deploy Next.js to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint --if-present
+      # Next keeps a build cache; restoring it makes rebuilds much faster.
+      - uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('**/*.[jt]s', '**/*.[jt]sx') }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+      - run: npx next build
+      - run: touch out/.nojekyll          # stop Pages ignoring the _next/ folder
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
