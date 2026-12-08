@@ -32,7 +32,7 @@ you push ──► GitHub reads .github/workflows/*.yml ──► matching workf
 | 03 | [Jobs & needs](.github/workflows/03-jobs-and-needs.yml) | Parallel jobs, waiting, passing outputs, run summaries | `needs` `outputs` `$GITHUB_STEP_SUMMARY` |
 | 04 | [Matrix](.github/workflows/04-matrix.yml) | 3 OSes × 3 Node versions from one job | `strategy.matrix` `include` `exclude` |
 | 05 | [Cache & artifacts](.github/workflows/05-cache-and-artifacts.yml) | Speed vs results, cache keys, sharing files between jobs | `actions/cache` `hashFiles` `upload-artifact` |
-| 06 | [Env & secrets](.github/workflows/06-env-and-secrets.yml) | Env levels, secrets, and **script injection** | `env` `secrets` `$GITHUB_ENV` |
+| 06 | [Env & secrets](.github/workflows/06-env-variables.yml) | Env levels, secrets, and **script injection** | `env` `secrets` `$GITHUB_ENV` |
 | 07 | [Deploy to Pages](.github/workflows/07-deploy-pages.yml) | Free hosting with least-privilege permissions | `permissions` `environment` `deploy-pages` |
 
 **How to study:** open a lesson's YAML on the left and its latest run in the [Actions tab](https://github.com/Techyzncode/github-actions-guide/actions) on the right. Read a line, then find its output in the log.
