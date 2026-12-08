@@ -1,0 +1,64 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  LESSON 05 · Cache vs Artifacts (people mix these up!)
+#
+#  CACHE    → speed. Re-use files between RUNS (dependencies, build caches).
+#             May disappear any time; never store results you need.
+#  ARTIFACT → results. Hand files from one JOB to another, or let humans
+#             download them from the run page (reports, builds, APKs).
+#
+#  ▶ Run this twice. The 2nd run says "cache hit" and skips the slow step.
+# ═══════════════════════════════════════════════════════════════════════════
+
+name: "05 · Cache & artifacts"
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/05-cache-and-artifacts.yml"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Restore cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: .slow-stuff                 # folder to save/restore
+          # The key decides when the cache is valid. hashFiles() changes when
+          # app/package.json changes → new key → cache is rebuilt.
+          key: slow-stuff-${{ runner.os }}-${{ hashFiles('app/package.json') }}
+
+      - name: Slow step (only when the cache missed)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          echo "No cache 🐢 doing the slow work (pretend npm install)…"
+          sleep 10
+          mkdir -p .slow-stuff && date > .slow-stuff/built-at.txt
+
+      - name: Show what we have
+        run: echo "Cache hit = ${{ steps.cache.outputs.cache-hit }} · built at $(cat .slow-stuff/built-at.txt)"
+
+      - name: Produce a build result
+        run: |
+          mkdir -p dist
+          node app/index.js > dist/report.txt
+          echo "Built from commit ${{ github.sha }}" >> dist/report.txt
+
+      # Upload the folder; it appears at the bottom of the run page for 7 days.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: dist/
+          retention-days: 7
+
+  use-the-result:
+    needs: build                            # a different, empty machine…
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4  # …so we download the artifact
+        with:
+          name: report
+      - run: cat report.txt
