@@ -1,0 +1,42 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  LESSON 01 · Hello, Actions
+#  The smallest useful workflow: when you push, a free Linux machine wakes up,
+#  prints some info about your push, and shuts down.
+#  ▶ Try it: Actions tab → "01 · Hello World" → Run workflow
+# ═══════════════════════════════════════════════════════════════════════════
+
+name: "01 · Hello World"         # shown in the Actions tab
+
+on:                              # triggers (lesson 02 goes deeper)
+  push:
+    paths: [".github/workflows/01-hello-world.yml"]   # only when THIS file changes
+  workflow_dispatch:             # adds the "Run workflow" button
+
+jobs:
+  say-hello:                     # job id: any name you like (no spaces)
+    runs-on: ubuntu-latest       # the machine: Linux. Also: windows-latest, macos-latest
+
+    steps:
+      # A `run` step is just shell commands, exactly like your terminal.
+      - name: Say hello
+        run: echo "Hello from a GitHub-hosted computer 👋"
+
+      # ${{ ... }} is an "expression". `github` is a context object full of info.
+      - name: Who, what, where
+        run: |
+          echo "Triggered by : ${{ github.actor }}"
+          echo "Event        : ${{ github.event_name }}"
+          echo "Branch / ref : ${{ github.ref_name }}"
+          echo "Commit       : ${{ github.sha }}"
+          echo "Repository   : ${{ github.repository }}"
+        # The `|` above means "the following lines are one multi-line script".
+
+      # The machine starts EMPTY. To use your code you must check it out first.
+      - name: Download the repository
+        uses: actions/checkout@v5      # `uses` runs a published action instead of a command
+
+      - name: Look around
+        run: |
+          echo "Working directory: $(pwd)"
+          ls -la
+          echo "This machine has $(nproc) CPU cores and $(free -h | awk '/Mem/{print $2}') RAM"
