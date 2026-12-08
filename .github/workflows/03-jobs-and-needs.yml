@@ -1,0 +1,54 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  LESSON 03 · Jobs run in PARALLEL, `needs` makes them wait
+#
+#      lint ──┐
+#             ├──► report        lint & test start together (faster),
+#      test ──┘                  report waits for both.
+#
+#  Each job is a SEPARATE machine. To pass data between jobs, use `outputs`.
+# ═══════════════════════════════════════════════════════════════════════════
+
+name: "03 · Jobs & needs"
+
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/03-jobs-and-needs.yml"]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Linting…" && sleep 3 && echo "No style issues ✔"
+
+  test:
+    runs-on: ubuntu-latest
+    # Declare what this job hands to later jobs.
+    outputs:
+      passed: ${{ steps.run_tests.outputs.passed }}
+      total: ${{ steps.run_tests.outputs.total }}
+    steps:
+      - id: run_tests              # an id lets other places refer to this step
+        run: |
+          echo "Running tests…"; sleep 5
+          # Writing key=value into the file $GITHUB_OUTPUT creates step outputs.
+          echo "passed=42" >> "$GITHUB_OUTPUT"
+          echo "total=42"  >> "$GITHUB_OUTPUT"
+
+  report:
+    needs: [lint, test]            # wait for both; skipped if either fails
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the other job's results
+        run: echo "✅ ${{ needs.test.outputs.passed }}/${{ needs.test.outputs.total }} tests passed"
+
+      # $GITHUB_STEP_SUMMARY = Markdown that appears on the run's summary page.
+      - name: Write a pretty summary
+        run: |
+          {
+            echo "## Test report"
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Lint | ✅ |"
+            echo "| Tests | ✅ ${{ needs.test.outputs.passed }}/${{ needs.test.outputs.total }} |"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,58 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  LESSON 02 · Triggers: WHEN does a workflow run?
+#  One workflow can listen to many events. Inside, `github.event_name` tells
+#  you which one fired, so you can react differently.
+# ═══════════════════════════════════════════════════════════════════════════
+
+name: "02 · Triggers"
+
+on:
+  # 1. Push, but filtered: only to main, and only if files in app/ changed.
+  push:
+    branches: [main]
+    paths: ["app/**"]           # ** = any file in any sub-folder
+
+  # 2. Pull requests targeting main (runs on the PR's code, before merging).
+  pull_request:
+    branches: [main]
+
+  # 3. A timer. Cron format: minute hour day month weekday (UTC!)
+  schedule:
+    - cron: "23 4 * * 0"        # 04:23 UTC every Sunday = 09:53 IST
+
+  # 4. Manual button, with a small form. These values arrive as `inputs.*`.
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Where would you deploy?"
+        type: choice
+        options: [staging, production]
+        default: staging
+      dry_run:
+        description: "Only pretend"
+        type: boolean
+        default: true
+
+jobs:
+  which-trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: What woke me up?
+        run: echo "This run was triggered by → ${{ github.event_name }}"
+
+      # `if:` runs a step only when the condition is true.
+      - name: Only on the manual button
+        if: github.event_name == 'workflow_dispatch'
+        # Safe way to use inputs in a shell: pass them through env (see lesson 06).
+        env:
+          TARGET: ${{ inputs.environment }}
+          DRY: ${{ inputs.dry_run }}
+        run: echo "You chose '$TARGET' (dry run = $DRY)"
+
+      - name: Only on the weekly timer
+        if: github.event_name == 'schedule'
+        run: echo "Good morning! Weekly maintenance would go here 🧹"
+
+      - name: Only on pull requests
+        if: github.event_name == 'pull_request'
+        run: echo "Checking PR #${{ github.event.number }} before it can be merged"
