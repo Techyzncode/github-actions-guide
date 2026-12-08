@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.svg" width="100%" alt="GitHub Actions, finally explained — free step-by-step course by Techyzncode" />
+
 # GitHub Actions: the complete roadmap
 
 **10-stage roadmap · 7 runnable lessons · copy-paste pipelines for React, Next.js, Flutter, Node, Python & .NET. Every line explained.**
@@ -8,7 +10,7 @@
 [![04](https://github.com/Techyzncode/github-actions-guide/actions/workflows/04-matrix.yml/badge.svg)](https://github.com/Techyzncode/github-actions-guide/actions/workflows/04-matrix.yml)
 [![07](https://github.com/Techyzncode/github-actions-guide/actions/workflows/07-deploy-pages.yml/badge.svg)](https://techyzncode.github.io/github-actions-guide/)
 
-[**🌐 Open the roadmap website**](https://techyzncode.github.io/github-actions-guide/) &nbsp;·&nbsp; [See the live runs](https://github.com/Techyzncode/github-actions-guide/actions) &nbsp;·&nbsp; [techyzncode.com](https://techyzncode.com)
+[**🌐 Open the step-by-step website**](https://techyzncode.github.io/github-actions-guide/) &nbsp;·&nbsp; [See the live runs](https://github.com/Techyzncode/github-actions-guide/actions) &nbsp;·&nbsp; [techyzncode.com](https://techyzncode.com)
 
 </div>
 
