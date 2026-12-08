@@ -1,0 +1,11 @@
+{
+  "name": "tiny-app",
+  "version": "1.0.0",
+  "description": "A tiny app the workflows run and test. No dependencies.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test index.test.js"
+  },
+  "license": "MIT"
+}
