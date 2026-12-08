@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Actions, explained · Techyzncode</title>
+<meta name="description" content="Learn GitHub Actions in 7 runnable lessons: triggers, jobs, matrix, cache, secrets and free hosting on GitHub Pages.">
+<style>
+  :root{--bg:#f5f4f0;--ink:#111;--muted:#6b6a65;--line:#e0ded6;--accent:#e8692e;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:72px 0 40px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(44px,8vw,92px);line-height:.95;letter-spacing:-.045em;margin:22px 0 18px;font-weight:800}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:19px;color:var(--muted);max-width:620px;margin:0}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:14px;text-decoration:none;font-weight:700;border:1px solid var(--ink)}
+  .btn.primary{background:var(--ink);color:#fff}
+  .flow{margin:48px 0 8px;background:var(--ink);color:#e7e5e0;border-radius:24px;padding:28px;overflow-x:auto;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+  .flow b{color:var(--accent);font-weight:600}
+  h2{font-size:30px;letter-spacing:-.02em;margin:64px 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .lesson{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
+  .lesson:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .num{font:600 13px ui-monospace,Menlo,monospace;color:var(--accent)}
+  .lesson h3{margin:0;font-size:20px;letter-spacing:-.01em}
+  .lesson p{margin:0;color:var(--muted);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .chips span{font:12px ui-monospace,Menlo,monospace;background:var(--bg);padding:3px 8px;border-radius:99px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  td code{font:13px ui-monospace,Menlo,monospace;background:var(--bg);padding:2px 6px;border-radius:6px}
+  tr:last-child td{border-bottom:0}
+  footer{margin:80px 0 48px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Techyzncode · Free course</div>
+    <h1>GitHub Actions,<br><em>explained.</em></h1>
+    <p class="lede">Seven small workflows you can actually run. Each one teaches one idea, with a comment on every line, from "hello world" to deploying this very website.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Techyzncode/github-actions-guide">Open the repo →</a>
+      <a class="btn" href="https://github.com/Techyzncode/github-actions-guide/actions">See live runs</a>
+    </div>
+  </header>
+
+  <div class="flow">  <b>you push</b> ──► GitHub reads <b>.github/workflows/*.yml</b>
+        │
+        ▼
+  <b>on:</b> does this event match?  ── no ──► nothing happens
+        │ yes
+        ▼
+  <b>jobs:</b> each job gets a fresh VM ──► <b>steps:</b> run top to bottom
+        │
+        ▼
+  ✔ green / ✗ red on your commit  ·  logs  ·  artifacts  ·  deployments</div>
+
+  <h2>The 7 lessons</h2>
+  <div class="grid">
+    <a class="lesson" href="https://github.com/Techyzncode/github-actions-guide/blob/main/.github/workflows/01-hello-world.yml">
+      <span class="num">01</span><h3>Hello World</h3>
+      <p>Your first workflow: a free Linux machine prints who pushed, what, and where.</p>
+      <div class="chips"><span>runs-on</span><span>run</span><span>checkout</span></div></a>
+    <a class="lesson" href="https://github.com/Techyzncode/github-actions-guide/blob/main/.github/workflows/02-triggers.yml">
+      <span class="num">02</span><h3>Triggers</h3>
+      <p>Push filters, pull requests, cron timers, and a manual button with a form.</p>
+      <div class="chips"><span>on</span><span>schedule</span><span>inputs</span><span>if</span></div></a>
+    <a class="lesson" href="https://github.com/Techyzncode/github-actions-guide/blob/main/.github/workflows/03-jobs-and-needs.yml">
+      <span class="num">03</span><h3>Jobs &amp; needs</h3>
+      <p>Run jobs in parallel, make one wait for others, pass data between machines.</p>
+      <div class="chips"><span>needs</span><span>outputs</span><span>summary</span></div></a>
+    <a class="lesson" href="https://github.com/Techyzncode/github-actions-guide/blob/main/.github/workflows/04-matrix.yml">
+      <span class="num">04</span><h3>Matrix</h3>
+      <p>One job, many combos: test Linux, Windows and macOS on Node 18–22 at once.</p>
+      <div class="chips"><span>strategy</span><span>include</span><span>exclude</span></div></a>
+    <a class="lesson" href="https://github.com/Techyzncode/github-actions-guide/blob/main/.github/workflows/05-cache-and-artifacts.yml">
+      <span class="num">05</span><h3>Cache &amp; artifacts</h3>
+      <p>Cache for speed between runs. Artifacts for results between jobs. Know the difference.</p>
+      <div class="chips"><span>actions/cache</span><span>hashFiles</span><span>artifacts</span></div></a>
+    <a class="lesson" href="https://github.com/Techyzncode/github-actions-guide/blob/main/.github/workflows/06-env-and-secrets.yml">
+      <span class="num">06</span><h3>Env &amp; secrets</h3>
+      <p>Config at every level, secrets that never leak, and the script-injection trap.</p>
+      <div class="chips"><span>env</span><span>secrets</span><span>GITHUB_ENV</span></div></a>
+    <a class="lesson" href="https://github.com/Techyzncode/github-actions-guide/blob/main/.github/workflows/07-deploy-pages.yml">
+      <span class="num">07</span><h3>Deploy to Pages</h3>
+      <p>Free hosting. This page you're reading was deployed by this lesson.</p>
+      <div class="chips"><span>permissions</span><span>environment</span><span>deploy-pages</span></div></a>
+  </div>
+
+  <h2>Cheat sheet</h2>
+  <table>
+    <tr><th>You want to…</th><th>Write this</th></tr>
+    <tr><td>Run on every push</td><td><code>on: push</code></td></tr>
+    <tr><td>Add a "Run workflow" button</td><td><code>on: workflow_dispatch</code></td></tr>
+    <tr><td>Run daily at 9:00 IST</td><td><code>schedule: - cron: "30 3 * * *"</code> (UTC)</td></tr>
+    <tr><td>Get your code onto the machine</td><td><code>uses: actions/checkout@v4</code></td></tr>
+    <tr><td>Make job B wait for job A</td><td><code>needs: A</code></td></tr>
+    <tr><td>Run a step only sometimes</td><td><code>if: github.ref == 'refs/heads/main'</code></td></tr>
+    <tr><td>Pass a value to later steps</td><td><code>echo "X=1" &gt;&gt; "$GITHUB_OUTPUT"</code></td></tr>
+    <tr><td>Use an API key</td><td><code>env: KEY: ${{ secrets.KEY }}</code></td></tr>
+    <tr><td>Speed up installs</td><td><code>actions/setup-node</code> / <code>setup-python</code> with <code>cache:</code></td></tr>
+    <tr><td>Host a site for free</td><td><code>upload-pages-artifact</code> → <code>deploy-pages</code></td></tr>
+  </table>
+
+  <footer>
+    <span>Deployed by lesson 07 · commit <b>{{COMMIT}}</b> · {{DATE}}</span>
+    <span>Made by <a href="https://techyzncode.com">Techyzncode</a>: full-stack, AI &amp; system design, taught simply.</span>
+  </footer>
+</div>
+</body>
+</html>
