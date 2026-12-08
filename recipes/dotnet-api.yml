@@ -1,0 +1,27 @@
+# .NET (ASP.NET Core) → restore, build, test, publish an artifact.
+
+name: .NET
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+          cache: true                       # needs packages.lock.json
+          cache-dependency-path: "**/packages.lock.json"
+      - run: dotnet restore --locked-mode
+      - run: dotnet build --no-restore -c Release
+      - run: dotnet test --no-build -c Release --verbosity normal
+      - run: dotnet publish src/Api/Api.csproj -c Release -o publish --no-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api
+          path: publish
