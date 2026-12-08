@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="GitHub Actions, finally explained. Free step-by-step course by Techyzncode.">
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .pulse{animation:p 2.4s ease-in-out infinite}
+    @keyframes p{50%{opacity:.35}}
+  </style>
+  <rect width="1280" height="440" rx="28" fill="#ffffff"/>
+  <rect x="1" y="1" width="1278" height="438" rx="27" fill="none" stroke="#0b0b0b" stroke-width="2"/>
+  <circle cx="1120" cy="40" r="260" fill="#d9f99d" opacity=".55"/>
+
+  <!-- sticker -->
+  <g transform="rotate(-3 150 70)">
+    <rect x="62" y="50" width="232" height="40" rx="20" fill="#0b0b0b"/>
+    <rect x="58" y="46" width="232" height="40" rx="20" fill="#d9f99d" stroke="#0b0b0b" stroke-width="2"/>
+    <text x="174" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#0b0b0b">free course 🧠 techyzncode</text>
+  </g>
+
+  <text x="60" y="178" font-size="84" font-weight="800" letter-spacing="-4" fill="#0b0b0b">GitHub Actions,</text>
+  <g transform="rotate(-2 200 240)">
+    <rect x="56" y="196" width="292" height="92" rx="12" fill="#e8692e"/>
+  </g>
+  <text x="72" y="270" font-size="84" font-weight="800" letter-spacing="-4" fill="#ffffff">finally</text>
+  <text x="372" y="270" font-size="84" font-weight="800" letter-spacing="-4" fill="#0b0b0b">explained.</text>
+  <text x="62" y="330" font-size="22" fill="#4a4945">Push code → it tests, builds and deploys itself. Step by step, in plain English.</text>
+
+  <!-- pipeline chips -->
+  <g class="mono" font-size="15" font-weight="600">
+    <g><rect x="64" y="362" width="118" height="42" rx="12" fill="#0b0b0b"/><rect x="60" y="358" width="118" height="42" rx="12" fill="#ffffff" stroke="#0b0b0b" stroke-width="2"/><text x="119" y="384" text-anchor="middle" fill="#0b0b0b">git push</text></g>
+    <text x="196" y="385" fill="#e8692e" font-size="20">→</text>
+    <g><rect x="226" y="362" width="116" height="42" rx="12" fill="#0b0b0b"/><rect x="222" y="358" width="116" height="42" rx="12" fill="#e9d5ff" stroke="#0b0b0b" stroke-width="2"/><text x="280" y="384" text-anchor="middle" fill="#0b0b0b">workflow</text></g>
+    <text x="356" y="385" fill="#e8692e" font-size="20">→</text>
+    <g><rect x="386" y="362" width="86" height="42" rx="12" fill="#0b0b0b"/><rect x="382" y="358" width="86" height="42" rx="12" fill="#bae6fd" stroke="#0b0b0b" stroke-width="2"/><text x="425" y="384" text-anchor="middle" fill="#0b0b0b">test</text></g>
+    <text x="486" y="385" fill="#e8692e" font-size="20">→</text>
+    <g><rect x="516" y="362" width="90" height="42" rx="12" fill="#0b0b0b"/><rect x="512" y="358" width="90" height="42" rx="12" fill="#fed7aa" stroke="#0b0b0b" stroke-width="2"/><text x="557" y="384" text-anchor="middle" fill="#0b0b0b">build</text></g>
+    <text x="620" y="385" fill="#e8692e" font-size="20">→</text>
+    <g><rect x="650" y="362" width="138" height="42" rx="12" fill="#0b0b0b"/><rect x="646" y="358" width="138" height="42" rx="12" fill="#d9f99d" stroke="#0b0b0b" stroke-width="2"/><text x="715" y="384" text-anchor="middle" fill="#0b0b0b">✓ deployed</text></g>
+  </g>
+
+  <!-- isometric stack -->
+  <g transform="translate(1010 250)">
+    <g transform="translate(0 70)"><path d="M0 0 L150 -60 L270 0 L120 60 Z" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="2" transform="translate(-135 0)"/></g>
+    <g transform="translate(0 25)"><path d="M0 0 L150 -60 L270 0 L120 60 Z" fill="#e9d5ff" stroke="#0b0b0b" stroke-width="2" transform="translate(-135 0)"/></g>
+    <g transform="translate(0 -20)"><path d="M0 0 L150 -60 L270 0 L120 60 Z" fill="#ffffff" stroke="#0b0b0b" stroke-width="2" transform="translate(-135 0)"/></g>
+    <g transform="translate(0 -65)"><path d="M0 0 L150 -60 L270 0 L120 60 Z" fill="#d9f99d" stroke="#0b0b0b" stroke-width="2" transform="translate(-135 0)"/><text x="-48" y="8" class="mono" font-size="14" font-weight="700" fill="#0b0b0b" transform="rotate(-22 -48 8)">✓ live</text></g>
+    <circle class="pulse" cx="0" cy="-130" r="10" fill="#e8692e" stroke="#0b0b0b" stroke-width="2"/>
+  </g>
+</svg>
