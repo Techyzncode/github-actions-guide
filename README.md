@@ -1,14 +1,14 @@
 <div align="center">
 
-# GitHub Actions, explained
+# GitHub Actions: the complete roadmap
 
-**7 tiny workflows you can run. Each teaches one idea, with a comment on every line.**
+**10-stage roadmap · 7 runnable lessons · copy-paste pipelines for React, Next.js, Flutter, Node, Python & .NET. Every line explained.**
 
 [![01](https://github.com/Techyzncode/github-actions-guide/actions/workflows/01-hello-world.yml/badge.svg)](https://github.com/Techyzncode/github-actions-guide/actions/workflows/01-hello-world.yml)
 [![04](https://github.com/Techyzncode/github-actions-guide/actions/workflows/04-matrix.yml/badge.svg)](https://github.com/Techyzncode/github-actions-guide/actions/workflows/04-matrix.yml)
 [![07](https://github.com/Techyzncode/github-actions-guide/actions/workflows/07-deploy-pages.yml/badge.svg)](https://techyzncode.github.io/github-actions-guide/)
 
-[**🌐 Course website**](https://techyzncode.github.io/github-actions-guide/) &nbsp;·&nbsp; [See the live runs](https://github.com/Techyzncode/github-actions-guide/actions) &nbsp;·&nbsp; [techyzncode.com](https://techyzncode.com)
+[**🌐 Open the roadmap website**](https://techyzncode.github.io/github-actions-guide/) &nbsp;·&nbsp; [See the live runs](https://github.com/Techyzncode/github-actions-guide/actions) &nbsp;·&nbsp; [techyzncode.com](https://techyzncode.com)
 
 </div>
 
@@ -37,6 +37,22 @@ you push ──► GitHub reads .github/workflows/*.yml ──► matching workf
 
 **How to study:** open a lesson's YAML on the left and its latest run in the [Actions tab](https://github.com/Techyzncode/github-actions-guide/actions) on the right. Read a line, then find its output in the log.
 
+## Pipelines for your stack
+
+Ready-made workflows in [`recipes/`](recipes). Copy one into `.github/workflows/` of your project and push.
+
+| Stack | Recipe | Deploys to |
+|---|---|---|
+| ⚛️ React (Vite) | [`react-vite-pages.yml`](recipes/react-vite-pages.yml) | GitHub Pages |
+| ▲ Next.js (static) | [`nextjs-static-pages.yml`](recipes/nextjs-static-pages.yml) | GitHub Pages (SSR → Vercel) |
+| 💙 Flutter web | [`flutter-web-pages.yml`](recipes/flutter-web-pages.yml) | GitHub Pages |
+| 🤖 Flutter Android | [`flutter-android-apk.yml`](recipes/flutter-android-apk.yml) | Signed .aab / .apk artifacts |
+| 🟩 Node.js API | [`node-api-docker.yml`](recipes/node-api-docker.yml) | Docker → ghcr.io → Render / Railway / Fly |
+| 🐍 Python | [`python-ci.yml`](recipes/python-ci.yml) | Lint + test matrix |
+| 🟪 .NET | [`dotnet-api.yml`](recipes/dotnet-api.yml) | Publish artifact → Azure App Service |
+
+The [website](https://techyzncode.github.io/github-actions-guide/) explains each one step by step, with gotchas and where to host it.
+
 ## Run them yourself
 
 1. **Fork** this repo (top right).
@@ -47,17 +63,21 @@ you push ──► GitHub reads .github/workflows/*.yml ──► matching workf
 ## Repo layout
 
 ```
-.github/workflows/   ← the 7 lessons (this is the course)
+.github/workflows/   ← the 7 lessons (these actually run)
+recipes/             ← copy-paste pipelines per stack (not run here)
 app/                 ← a tiny Node app (no dependencies) the lessons run & test
-site/index.html      ← the course website, deployed by lesson 07
+site/index.html      ← the roadmap website, deployed by lesson 07
+tools/               ← template.html + build_site.py (embeds recipes into the site)
 ```
+
+Edit the site? Change `tools/template.html`, run `python tools/build_site.py`, commit `site/index.html`.
 
 ## Common mistakes (and the fix)
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | Workflow never starts | File not in `.github/workflows/`, or YAML indentation is off | Check the path; YAML uses spaces, never tabs |
-| `No such file` in a step | Forgot to check out the code | Add `- uses: actions/checkout@v4` first |
+| `No such file` in a step | Forgot to check out the code | Add `- uses: actions/checkout@v5` first |
 | Cron didn't run at 9 AM | Cron is **UTC** | 9:00 IST = `30 3 * * *` |
 | Blank page on Pages | App built for `/` but served from `/<repo>/` | Set the base path (`--base-href`, Vite `base`, Next `basePath`) |
 | `Resource not accessible by integration` | Token lacks permission | Add the needed `permissions:` block |
