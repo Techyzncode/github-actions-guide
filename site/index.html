@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub Actions Roadmap · Techyzncode</title>
+<title>GitHub Actions, step by step · Techyzncode</title>
 <meta name="description" content="The complete GitHub Actions roadmap: how workflows run, 7 runnable lessons, ready-to-copy pipelines for React, Next.js, Flutter, Node, Python and .NET, where to host each, and best practices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,8 +32,8 @@ nav.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .links::-webkit-scrollbar{display:none}
 .links a{font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;padding:7px 9px;border-radius:10px;white-space:nowrap}
 .links a:hover,.links a.on{color:var(--ink);background:var(--soft2)}
-.gh{font-size:14px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;padding:8px 14px;border-radius:11px;white-space:nowrap}
-@media(max-width:1180px){.brand span{display:none}}
+.gh{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none;background:var(--ink);color:#fff;padding:8px 14px;border-radius:11px;white-space:nowrap}
+@media(max-width:1320px){.brand span{display:none}}
 @media(max-width:900px){.links{display:none}}
 
 /* hero */
@@ -158,146 +158,438 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ===== v3: 3D hero ===== */
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+.scene{height:520px;perspective:1400px;display:grid;place-items:center;position:relative}
+@media(max-width:980px){.scene{height:420px}}
+.stack3d{position:relative;width:300px;height:190px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);transition:transform .25s ease-out}
+.layer{position:absolute;inset:0;border-radius:22px;background:rgba(255,255,255,.92);border:1px solid #e6e4de;box-shadow:0 30px 60px -30px rgba(20,20,20,.35);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d}
+.layer span{font:700 10.5px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.layer b{font:600 15px var(--mono);color:var(--ink)}
+.layer.hot{background:var(--ink);border-color:var(--ink)} .layer.hot span{color:#9b9992} .layer.hot b{color:#fff}
+.layer.ok{background:#f0fdf4;border-color:#bbf7d0} .layer.ok b{color:var(--ok)}
+.layer i.led{position:absolute;right:16px;top:16px;width:9px;height:9px;border-radius:50%;background:#d6d4ce}
+.layer.lit i.led{background:var(--accent);box-shadow:0 0 0 6px rgba(232,105,46,.18)}
+.layer.lit{border-color:var(--accent)}
+.packet{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 8px rgba(232,105,46,.2),0 0 30px 6px rgba(232,105,46,.55);transform-style:preserve-3d}
+.scene .caption{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:500 13px var(--mono);color:var(--muted)}
+.scene .caption b{color:var(--accent)}
+
+/* ===== v3: flip cards ===== */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:1000px){.flips{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.flips{grid-template-columns:1fr}}
+.flip{perspective:1100px;height:250px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column}
+.face.front{background:linear-gradient(160deg,#fff,#faf9f6)}
+.face.front .em{font-size:34px;line-height:1}
+.face.front h3{margin:14px 0 6px;font-size:21px}
+.face.front p{margin:0;color:var(--muted);font-size:15px}
+.face.front small{margin-top:auto;font:600 12px var(--mono);color:var(--accent)}
+.face.back{background:var(--ink);color:#e8e6e1;transform:rotateY(180deg);border-color:var(--ink)}
+.face.back .an{font-size:14.5px;line-height:1.55}
+.face.back .an b{color:#fff}
+.face.back code{background:#1d1d1b;color:#f4a77f;margin-top:auto;display:block;padding:8px 10px;border-radius:10px;font-size:12.5px;white-space:pre;overflow:hidden}
+.kitchen{display:flex;gap:12px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:-12px 0 28px;font-size:15px}
+
+/* ===== v3: 3D step deck ===== */
+.steps{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+@media(max-width:980px){.steps{grid-template-columns:1fr}}
+.slist{display:flex;flex-direction:column;gap:4px;position:sticky;top:90px}
+@media(max-width:980px){.slist{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}}
+.sbtn{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-radius:12px;padding:9px 12px;font:500 14.5px Inter,sans-serif;color:var(--muted);cursor:pointer;white-space:nowrap}
+.sbtn i{font:600 12px var(--mono);width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--soft2);font-style:normal;flex:none}
+.sbtn:hover{background:var(--soft)}
+.sbtn.on{color:var(--ink);background:var(--soft2);font-weight:700}
+.sbtn.on i{background:var(--accent);color:#fff}
+.sbtn.past i{background:var(--ink);color:#fff}
+.deck{position:relative;height:600px;perspective:1600px}
+@media(max-width:980px){.deck{height:720px}}
+.scard{position:absolute;inset:0;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 28px;box-shadow:0 40px 80px -40px rgba(0,0,0,.18);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;transform-origin:50% 0;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.scard .sn{font:700 13px var(--mono);color:var(--accent)}
+.scard h3{font-size:26px;letter-spacing:-.02em}
+.scard .why{color:var(--muted);margin:0}
+.scard ol{margin:0;padding-left:20px} .scard ol li{margin:4px 0}
+.dnav{display:flex;gap:10px;align-items:center;margin-top:16px}
+.dnav button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+.dnav button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dnav span{margin-left:auto;font:600 13px var(--mono);color:var(--muted)}
+/* mock GitHub UI */
+.mock{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:14px;font-size:14px}
+.mock .row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.mock .row:first-child{margin-top:0}
+.mock .st{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#fff;flex:none}
+.st.g{background:var(--ok)} .st.r{background:#dc2626} .st.y{background:#eab308;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(234,179,8,.2)}}
+.mock .path{font:500 14px var(--mono)} .mock .path b{color:var(--accent)}
+.mock .muted{color:var(--muted);font-size:13px;margin-left:auto}
+.mini{background:#0d0d0c;color:#e8e6e1;border-radius:14px;padding:14px 16px;font:13px/1.65 var(--mono);white-space:pre;overflow:auto}
+
+/* ===== v3: under the hood ===== */
+.hood{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+@media(max-width:980px){.hood{grid-template-columns:1fr}}
+.rail{position:relative;display:flex;flex-direction:column;gap:6px;padding:6px}
+.hn{display:flex;gap:14px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid transparent;cursor:pointer;transition:all .3s;transform:perspective(800px) translateZ(0)}
+.hn i{font:700 12px var(--mono);width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--soft2);font-style:normal;flex:none;transition:all .3s}
+.hn b{font-size:15px;display:block} .hn small{color:var(--muted);font-size:13px}
+.hn.done i{background:var(--ink);color:#fff}
+.hn.on{background:#fff;border-color:var(--accent);box-shadow:0 18px 40px -20px rgba(232,105,46,.55);transform:perspective(800px) translateZ(30px)}
+.hn.on i{background:var(--accent);color:#fff}
+.term{background:#0d0d0c;border-radius:var(--r);border:1px solid #1d1d1b;display:flex;flex-direction:column;min-height:560px;overflow:hidden}
+.term .bar2{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #222220;font:500 12.5px var(--mono);color:#9b9992}
+.term .bar2 i{width:10px;height:10px;border-radius:50%;background:#2f2f2c}
+.term .detail{padding:16px 18px;border-bottom:1px solid #222220;color:#e8e6e1;font-size:15px;line-height:1.55;min-height:132px}
+.term .detail b{color:#fff;display:block;font-size:17px;margin-bottom:4px}
+.term .detail em{font-style:normal;color:#f4a77f}
+.term pre{flex:1;max-height:390px;font-size:12.5px;color:#a8a69f}
+.term pre .g{color:#86efac} .term pre .o{color:#f4a77f} .term pre .w{color:#e8e6e1}
+.play{display:flex;gap:10px;margin-bottom:16px}
+
+/* ===== mega footer ===== */
+footer.mega{background:#0b0b0b;color:#e8e6e1;padding:84px 0 28px;margin-top:40px;position:relative;overflow:hidden;border-top:0}
+footer.mega::before{content:"";position:absolute;right:-200px;top:-260px;width:700px;height:700px;background:radial-gradient(closest-side,rgba(232,105,46,.28),transparent);pointer-events:none}
+footer.mega .wrap{position:relative;display:block}
+.mega-cta{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;padding-bottom:48px;border-bottom:1px solid #242422}
+.mega-cta h2{color:#fff;font-size:clamp(38px,6vw,72px);margin:14px 0 10px}
+.mega-cta h2 em{font-style:normal;color:var(--accent)}
+.mega-cta p{color:#a8a69f;max-width:520px;margin:0;font-size:17px}
+.mega-btns{display:flex;flex-direction:column;gap:10px}
+.mbtn{display:inline-flex;justify-content:center;padding:14px 22px;border-radius:14px;border:1px solid #33332f;color:#fff;text-decoration:none;font-weight:700;transition:transform .15s,background .15s}
+.mbtn:hover{transform:translateY(-2px);background:#1a1a18}
+.mbtn.primary{background:var(--accent);border-color:var(--accent)}
+.mbtn.primary:hover{background:#f27a40}
+.mega-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:48px 0}
+@media(max-width:860px){.mega-cols{grid-template-columns:1fr 1fr}}
+.mega-cols h4{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7d7b74;margin:0 0 14px}
+.mega-cols a{display:block;color:#d8d6cf;text-decoration:none;padding:4px 0;font-size:15px;transition:color .15s,transform .15s}
+.mega-cols a:hover{color:#fff;transform:translateX(3px)}
+.socials{display:flex;gap:8px;flex-wrap:wrap}
+.socials a{display:grid!important;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid #2c2c29;font:700 13px var(--mono);padding:0!important}
+.socials a:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)!important}
+.wordmark{display:block;text-decoration:none;font-weight:800;letter-spacing:-.05em;line-height:.8;font-size:clamp(54px,15.5vw,205px);background:linear-gradient(180deg,#2a2a27 0%,#141413 100%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:background .4s;user-select:none;margin:10px 0 18px}
+.wordmark:hover{background:linear-gradient(180deg,#e8692e 0%,#3a1a0c 100%);-webkit-background-clip:text;background-clip:text}
+.mega-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#7d7b74;font-size:13.5px;border-top:1px solid #242422;padding-top:20px}
+.mega-bottom a{color:#a8a69f;text-decoration:none}
+@media(max-width:980px){.scene{height:470px;margin-top:30px}.stack3d{width:240px;height:150px}}
+
+/* ======================= GEN-Z LAYER ======================= */
+:root{--lime:#d9f99d;--lilac:#e9d5ff;--peach:#fed7aa;--sky:#bae6fd;--pink:#fbcfe8;--edge:2px solid #0b0b0b;--pop:5px 5px 0 #0b0b0b}
+body{background:#fff}
+section{border-top:0;padding:96px 0}
+h2{font-size:clamp(40px,6.2vw,76px);letter-spacing:-.05em;line-height:.95;margin:16px 0 14px}
+.sub{font-size:18px}
+.kicker{display:inline-block;font:700 14px Inter,sans-serif;color:var(--ink);background:var(--lime);border:var(--edge);border-radius:999px;padding:5px 14px;transform:rotate(-2deg);box-shadow:3px 3px 0 #0b0b0b}
+section:nth-of-type(2n) .kicker{background:var(--lilac);transform:rotate(1.5deg)}
+section:nth-of-type(3n) .kicker{background:var(--peach)}
+
+/* buttons */
+.btn{border:var(--edge);border-radius:16px;box-shadow:var(--pop);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #0b0b0b}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #0b0b0b}
+.btn.primary{background:var(--accent);border-color:#0b0b0b;color:#fff}
+.gh{border-radius:12px}
+
+/* hero */
+.hero{padding:72px 0 64px}
+.hero::before{background:radial-gradient(closest-side,rgba(217,249,157,.7),transparent)}
+h1{font-size:clamp(52px,8.4vw,108px);letter-spacing:-.06em;line-height:.9}
+h1 em{position:relative;display:inline-block;color:#0b0b0b;background:var(--accent);color:#fff;padding:0 .12em;border-radius:.12em;transform:rotate(-2deg)}
+.stickers{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stk{font-weight:700;font-size:14px;border:var(--edge);border-radius:999px;padding:6px 14px;box-shadow:3px 3px 0 #0b0b0b}
+.stk:nth-child(1){transform:rotate(-3deg)} .stk:nth-child(2){transform:rotate(2deg)} .stk:nth-child(3){transform:rotate(-1deg)}
+.lime{background:var(--lime)} .lilac{background:var(--lilac)} .peach{background:var(--peach)} .sky{background:var(--sky)} .pink{background:var(--pink)}
+.layer{border:var(--edge);border-radius:18px}
+.layer.hot{background:#0b0b0b} .layer.ok{background:var(--lime);border-color:#0b0b0b} .layer.ok b{color:#0b0b0b}
+.layer.lit{border-color:var(--accent);background:#fff7f1}
+
+/* marquee */
+.marquee{border-top:var(--edge);border-bottom:var(--edge);background:var(--accent);overflow:hidden;transform:rotate(-1.2deg);margin:0 -20px;box-shadow:0 6px 0 #0b0b0b}
+.mq-track{display:flex;gap:28px;align-items:center;width:max-content;padding:14px 0;animation:mq 26s linear infinite}
+.mq-track span{font:800 26px Inter,sans-serif;letter-spacing:-.02em;color:#fff;text-transform:uppercase;white-space:nowrap}
+.mq-track b{color:#0b0b0b;font-size:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq-track{animation:none}}
+
+/* cards everywhere */
+.card,.scard,.face,.tab,.code,.term,.mock,.htile,.qa,.kitchen{border:var(--edge)!important;border-radius:20px}
+.card,.scard,.htile,.qa,.kitchen{box-shadow:var(--pop)}
+.card:hover{box-shadow:7px 7px 0 #0b0b0b;transform:translate(-2px,-2px);border-color:#0b0b0b}
+.card{transition:transform .12s,box-shadow .12s}
+.kitchen{background:var(--sky);margin:0 0 34px}
+
+/* flip cards: pastel fronts */
+.flip:nth-child(4n+1) .face.front{background:var(--lime)}
+.flip:nth-child(4n+2) .face.front{background:var(--lilac)}
+.flip:nth-child(4n+3) .face.front{background:var(--peach)}
+.flip:nth-child(4n+4) .face.front{background:var(--sky)}
+.face.front p{color:#2a2a28}
+.face.front small{color:#0b0b0b}
+.flip{height:240px}
+
+/* step deck */
+.scard{box-shadow:8px 8px 0 #0b0b0b}
+.sbtn.on{background:var(--lime);border:var(--edge)}
+.sbtn.on i{background:#0b0b0b}
+.dnav button{border:var(--edge);box-shadow:3px 3px 0 #0b0b0b}
+.dnav button.primary{background:var(--accent);border-color:#0b0b0b}
+
+/* under the hood */
+.hn.on{border:var(--edge)!important;box-shadow:5px 5px 0 var(--accent);background:var(--peach)}
+.hn.on i{background:#0b0b0b}
+.term{box-shadow:8px 8px 0 var(--accent)}
+
+/* stacks */
+.tab{box-shadow:3px 3px 0 #0b0b0b;font-weight:700}
+.tab.on{background:var(--lime);color:#0b0b0b;border-color:#0b0b0b}
+.code{box-shadow:8px 8px 0 var(--lilac)}
+.host{background:var(--lime);border:var(--edge)}
+
+/* roadmap → tiles */
+.road{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.road::before{display:none}
+.stage{display:flex;flex-direction:column;gap:6px;background:#fff;border:var(--edge);border-radius:20px;padding:18px;box-shadow:var(--pop);transition:transform .12s,box-shadow .12s,background .2s}
+.stage:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #0b0b0b}
+.stage.done{background:var(--lime)}
+.tile-top{display:flex;justify-content:space-between;align-items:center}
+.stage .dot{width:auto;height:auto;border:0;background:none;font:800 34px Inter,sans-serif;letter-spacing:-.04em;place-items:start}
+.stage.done .dot{background:none;color:#0b0b0b}
+.stage h3{font-size:18px}
+.stage p{margin:0;color:var(--muted);font-size:14.5px}
+.stage .foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center}
+.stage .mark{margin-left:0}
+.lvl{border:1.5px solid #0b0b0b}
+.bar{height:14px;border:var(--edge);background:#fff} .bar i{background:var(--accent)}
+
+/* hosting tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+.htile{padding:20px;display:flex;flex-direction:column;gap:4px;transition:transform .12s,box-shadow .12s}
+.htile:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:7px 7px 0 #0b0b0b}
+.htile .he{font-size:30px;margin-bottom:6px}
+.htile small{color:#2a2a28;font-weight:600}
+.htile b{font-size:20px;letter-spacing:-.02em}
+.htile span{font-size:14px;color:#2a2a28}
+.fine{color:var(--muted);font-size:13.5px;margin-top:18px}
+
+/* best practices: compact */
+.grid3{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+.bp{padding:18px}
+.bp .ico{background:var(--lime);border:var(--edge)}
+.bp h3{font-size:16.5px}
+.bp p{font-size:14px}
+
+/* faq */
+.faq{display:grid;gap:14px;max-width:860px}
+.qa{background:#fff;padding:0;overflow:hidden}
+.qa summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{font-style:normal;font-size:24px;transition:transform .2s}
+.qa[open]{background:var(--lime)}
+.qa[open] summary i{transform:rotate(45deg)}
+.qa p{margin:0;padding:0 22px 20px;font-size:16px;color:#2a2a28}
+
+/* footer wordmark fits */
+.wordmark{font-size:clamp(48px,13.4vw,168px);white-space:nowrap;overflow:hidden}
+.mbtn{border:2px solid #fff}
+.mbtn.primary{box-shadow:5px 5px 0 #fff;border-color:#fff}
+html,body{overflow-x:clip}
+.tile-top{width:100%} .tile-top .lvl{margin-left:auto}
 </style>
 </head>
 <body>
 
 <nav class="top"><div class="wrap">
-  <a class="brand" href="#"><i></i>TECHYZNCODE <span>/ Actions Roadmap</span></a>
+  <a class="brand" href="https://techyzncode.com" title="techyzncode.com"><i></i>TECHYZNCODE <span>/ GitHub Actions</span></a>
   <div class="links">
-    <a href="#roadmap">Roadmap</a><a href="#how">How it runs</a><a href="#anatomy">Anatomy</a>
-    <a href="#stacks">Your stack</a><a href="#hosting">Where to host</a><a href="#practices">Best practices</a><a href="#glossary">Glossary</a>
+    <a href="#basics">Basics</a><a href="#steps">Steps</a><a href="#hood">Under the hood</a><a href="#stacks">Your stack</a><a href="#roadmap">Roadmap</a><a href="#faq">Help</a>
   </div>
   <a class="gh" href="https://github.com/Techyzncode/github-actions-guide">GitHub ↗</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <div class="eyebrow">Free course · Techyzncode</div>
-  <h1>Learn GitHub Actions.<br><em>The complete roadmap.</em></h1>
-  <p class="lede">From your first workflow to shipping React, Next.js, Flutter, Node, Python and .NET apps automatically. Every idea explained simply, every example runnable.</p>
-  <div class="stats">
-    <span class="stat"><b>10</b> roadmap stages</span>
-    <span class="stat"><b>7</b> runnable lessons</span>
-    <span class="stat"><b>7</b> copy-paste pipelines</span>
-    <span class="stat"><b>₹0</b> hosting for static sites</span>
+  <div>
+    <div class="eyebrow">Free course · Techyzncode</div>
+    <h1>GitHub Actions,<br><em>finally</em> explained.</h1>
+    <p class="lede">Push code → it tests, builds and deploys itself. Here's exactly how, in plain English, one step at a time.</p>
+    <div class="stickers">
+      <span class="stk lime">100% free</span><span class="stk lilac">no setup needed 🫡</span><span class="stk peach">runs for real ✓</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#steps">Start step 1 →</a>
+      <a class="btn" href="#basics">What is a workflow?</a>
+      </div>
   </div>
-  <div class="cta">
-    <a class="btn primary" href="#roadmap">Start the roadmap →</a>
-    <a class="btn" href="#stacks">Jump to my stack</a>
-    <a class="btn" href="https://github.com/Techyzncode/github-actions-guide/actions">Watch live runs</a>
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="stack3d" id="stack3d">
+      <div class="layer hot"><i class="led"></i><span>01 · EVENT</span><b>$ git push</b></div>
+      <div class="layer"><i class="led"></i><span>02 · WORKFLOW</span><b>.github/workflows/ci.yml</b></div>
+      <div class="layer"><i class="led"></i><span>03 · JOB → RUNNER</span><b>ubuntu-latest VM</b></div>
+      <div class="layer"><i class="led"></i><span>04 · STEPS</span><b>checkout → test → build</b></div>
+      <div class="layer"><i class="led"></i><span>05 · ARTIFACT</span><b>dist/ 1.2 MB</b></div>
+      <div class="layer ok"><i class="led"></i><span>06 · DEPLOY</span><b>✓ live on Pages</b></div>
+      <div class="packet" id="packet"></div>
+    </div>
+    <div class="caption">one push → <b id="cap">event</b></div>
   </div>
 </div></header>
 
-<!-- ============================ ROADMAP ============================ -->
-<section id="roadmap"><div class="wrap">
-  <div class="kicker">01 / roadmap</div>
-  <h2>Ten stages, beginner to production.</h2>
-  <p class="sub">Work top to bottom. Each stage links to a real workflow in the repo, so you read the YAML and then watch it run. Tick stages off as you go: progress is saved in this browser.</p>
-  <div class="progress"><div class="bar"><i id="pbar"></i></div><span id="ptext">0 / 10 done</span></div>
-  <div class="road" id="road"></div>
+<div class="marquee" aria-hidden="true"><div class="mq-track">
+  <span>git push</span><b>✦</b><span>workflow</span><b>✦</b><span>jobs</span><b>✦</b><span>runner</span><b>✦</b><span>steps</span><b>✦</b><span>artifact</span><b>✦</b><span>deploy</span><b>✦</b><span>✓ green tick</span><b>✦</b>
+  <span>git push</span><b>✦</b><span>workflow</span><b>✦</b><span>jobs</span><b>✦</b><span>runner</span><b>✦</b><span>steps</span><b>✦</b><span>artifact</span><b>✦</b><span>deploy</span><b>✦</b><span>✓ green tick</span><b>✦</b>
+</div></div>
+
+<!-- ============================ BASICS ============================ -->
+<section id="basics"><div class="wrap">
+  <div class="kicker">the basics 🧠</div>
+  <h2>Workflows, explained like a kitchen.</h2>
+  <p class="sub">GitHub Actions is a robot kitchen that cooks your code every time someone places an order. Hover or tap a card to flip it.</p>
+  <div class="kitchen"><span style="font-size:26px">👨‍🍳</span><div><b>The whole idea in one line:</b> when an <b>event</b> happens, GitHub follows your <b>workflow</b> recipe, gives each <b>job</b> a clean kitchen (<b>runner</b>), cooks the <b>steps</b> in order, and hands you the dish (<b>artifact</b> / deployment).</div></div>
+  <div class="flips" id="flips"></div>
 </div></section>
 
-<!-- ============================ HOW IT RUNS ============================ -->
-<section id="how"><div class="wrap">
-  <div class="kicker">02 / how it runs</div>
-  <h2>What happens when you push.</h2>
-  <p class="sub">GitHub Actions is "if this event happens, run these commands on a fresh computer". Here's the whole journey of one push.</p>
-  <div class="flow reveal">
-    <div class="node"><span class="n">1</span><b>Event</b><small>You push, open a PR, a timer fires, or you click "Run".</small></div>
-    <div class="node"><span class="n">2</span><b>Workflow</b><small>GitHub reads every <code>.yml</code> in <code>.github/workflows/</code> and picks the ones whose <code>on:</code> matches.</small></div>
-    <div class="node"><span class="n">3</span><b>Jobs</b><small>Each job is queued. Jobs run in parallel unless one <code>needs:</code> another.</small></div>
-    <div class="node"><span class="n">4</span><b>Runner</b><small>A brand-new VM (Linux, Windows or macOS) starts for each job. Empty every time.</small></div>
-    <div class="node"><span class="n">5</span><b>Steps</b><small>Run top to bottom: shell commands (<code>run:</code>) or reusable actions (<code>uses:</code>).</small></div>
-    <div class="node"><span class="n">6</span><b>Result</b><small>✔ or ✗ on the commit, logs, artifacts, deployments, emails on failure.</small></div>
-  </div>
-  <div class="grid2">
-    <div class="note tip"><b>Key idea:</b> the runner starts empty. That's why almost every job begins with <code>actions/checkout</code> (download your code) and a <code>setup-*</code> action (install Node, Python, Flutter…).</div>
-    <div class="note warn"><b>Free minutes:</b> public repos run free on GitHub-hosted runners. Private repos get a monthly allowance; macOS and Windows minutes count more than Linux, so default to <code>ubuntu-latest</code>.</div>
+<!-- ============================ STEP BY STEP ============================ -->
+<section id="steps"><div class="wrap">
+  <div class="kicker">step by step 🪜</div>
+  <h2>Your first pipeline, in 12 steps.</h2>
+  <p class="sub">Do exactly this, in this order. By step 10 your site deploys itself, and by step 12 nobody can merge broken code. Use the arrows or your ← → keys.</p>
+  <div class="steps">
+    <div class="slist" id="slist"></div>
+    <div>
+      <div class="deck" id="deck"></div>
+      <div class="dnav"><button id="prev">← Back</button><button class="primary" id="next">Next step →</button><span id="scount">1 / 12</span></div>
+    </div>
   </div>
 </div></section>
 
-<!-- ============================ ANATOMY ============================ -->
-<section id="anatomy"><div class="wrap">
-  <div class="kicker">03 / anatomy</div>
-  <h2>Read a workflow like a pro.</h2>
-  <p class="sub">Click any line of this real deployment workflow to see what it does and why it's there.</p>
-  <div class="anat">
-    <div class="code"><div class="bar2"><i></i><i></i><i></i><span class="fn">.github/workflows/deploy.yml</span></div><pre id="anatomy-code"></pre></div>
-    <div class="explain"><div class="card" id="explain">
-      <h3 id="ex-title">👈 Click a line</h3>
-      <p id="ex-body" class="hint">Each highlighted line has an explanation. Start at the top with <code>name:</code>.</p>
-    </div></div>
+<!-- ============================ UNDER THE HOOD ============================ -->
+<section id="hood"><div class="wrap">
+  <div class="kicker">under the hood ⚙️</div>
+  <h2>What GitHub does in the background.</h2>
+  <p class="sub">You type <code>git push</code> and a green tick appears. In between, 11 things happen on GitHub's servers. Press play and watch one run, stage by stage.</p>
+  <div class="play"><button class="btn primary" id="hplay">▶ Play a run</button><button class="btn" id="hreset">↺ Reset</button></div>
+  <div class="hood">
+    <div class="rail" id="rail"></div>
+    <div class="term"><div class="bar2"><i></i><i></i><i></i><span style="margin-left:6px">run #128 · ci.yml · live log</span></div>
+      <div class="detail" id="hdetail"><b>Press play ▶</b>Click any stage on the left, or play the whole run.</div>
+      <pre id="hlog"></pre></div>
   </div>
 </div></section>
+
 
 <!-- ============================ STACKS ============================ -->
 <section id="stacks"><div class="wrap">
-  <div class="kicker">04 / your stack</div>
-  <h2>Copy-paste pipelines for every stack.</h2>
+  <div class="kicker">your stack ⚡</div>
+  <h2>Copy. Paste. Ship.</h2>
   <p class="sub">Pick your framework. Each pipeline is in the repo's <code>recipes/</code> folder: copy it into <code>.github/workflows/</code> of your project and push.</p>
   <div class="tabs" id="tabs"></div>
   <div id="panels"></div>
 </div></section>
 
+<!-- ============================ ROADMAP ============================ -->
+<section id="roadmap"><div class="wrap">
+  <div class="kicker">level up 🎮</div>
+  <h2>The full roadmap. 10 levels.</h2>
+  <p class="sub">Beginner → production. Tick levels off as you go (saved in your browser).</p>
+  <div class="progress"><div class="bar"><i id="pbar"></i></div><span id="ptext">0 / 10 done</span></div>
+  <div class="road" id="road"></div>
+</div></section>
+
 <!-- ============================ HOSTING ============================ -->
 <section id="hosting"><div class="wrap">
-  <div class="kicker">05 / where to host</div>
-  <h2>The best place to host each thing.</h2>
-  <p class="sub">GitHub Actions <em>builds and tests</em>. Where the result lives depends on what it is. Rule of thumb: static files → GitHub Pages; anything with a server → a platform that runs servers.</p>
-  <div class="scroll"><table class="tbl reveal">
-    <tr><th>You built</th><th>Best place</th><th>Why</th><th>How Actions deploys it</th></tr>
-    <tr><td>Static site / docs / portfolio</td><td>GitHub Pages</td><td>Free, HTTPS, custom domain, zero setup</td><td><code>upload-pages-artifact</code> → <code>deploy-pages</code></td></tr>
-    <tr><td>React / Vite SPA</td><td>GitHub Pages or Cloudflare Pages</td><td>It's just HTML + JS after the build</td><td>Build with the right <code>base</code>, deploy <code>dist/</code></td></tr>
-    <tr><td>Next.js (SSR, API routes)</td><td>Vercel</td><td>Made by the Next.js team; runs server code at the edge</td><td>Connect the repo in Vercel, or <code>vercel deploy</code> from a job</td></tr>
-    <tr><td>Next.js (static export)</td><td>GitHub Pages</td><td><code>output: 'export'</code> makes plain files</td><td>Deploy the <code>out/</code> folder</td></tr>
-    <tr><td>Flutter web</td><td>GitHub Pages or Firebase Hosting</td><td>Flutter web is a static bundle</td><td><code>flutter build web --base-href</code></td></tr>
-    <tr><td>Flutter / Android app</td><td>Google Play (testers: Firebase App Distribution)</td><td>Where users install apps</td><td>Build signed <code>.aab</code>, upload with fastlane or the Play API</td></tr>
-    <tr><td>Node.js / Python API</td><td>Render, Railway or Fly.io</td><td>Run long-lived servers, simple git deploys</td><td>Push a Docker image, then call a deploy hook</td></tr>
-    <tr><td>ASP.NET Core API</td><td>Azure App Service</td><td>First-class .NET hosting</td><td><code>azure/webapps-deploy</code> with OIDC login</td></tr>
-    <tr><td>Any Docker image</td><td>GitHub Container Registry (ghcr.io)</td><td>Lives next to your code, free for public images</td><td><code>docker/build-push-action</code></td></tr>
-    <tr><td>Scheduled scripts & bots</td><td>GitHub Actions itself</td><td>A cron job with free compute</td><td><code>on: schedule</code> (see python-scripts)</td></tr>
-  </table></div>
-  <p class="sub" style="margin-top:14px;font-size:14px">Plans and free tiers change often. Check each provider's current pricing before you commit.</p>
+  <div class="kicker">where does it live? 🏠</div>
+  <h2>Best place to host it.</h2>
+  <p class="sub">Actions <em>builds</em> your stuff. This is where it should <em>live</em>.</p>
+  <div class="tiles" id="hosttiles"></div>
+  <p class="fine">Free tiers and pricing change often. Check the provider before you commit.</p>
 </div></section>
 
 <!-- ============================ BEST PRACTICES ============================ -->
 <section id="practices"><div class="wrap">
-  <div class="kicker">06 / best practices</div>
-  <h2>Workflows that are fast, cheap and safe.</h2>
-  <p class="sub">What separates a demo pipeline from a production one. Every rule here is used somewhere in this repo.</p>
+  <div class="kicker">pro moves 😎</div>
+  <h2>Fast, cheap, safe.</h2>
+  <p class="sub">What separates a demo pipeline from a real one.</p>
   <div class="grid3" id="bp"></div>
 </div></section>
 
-<!-- ============================ MISTAKES ============================ -->
-<section id="mistakes"><div class="wrap">
-  <div class="kicker">07 / debugging</div>
-  <h2>Common mistakes, instant fixes.</h2>
-  <p class="sub">When a run goes red, open the failed step's log first. Nine times out of ten it's one of these.</p>
-  <div class="scroll"><table class="tbl">
-    <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
-    <tr><td>Workflow never starts</td><td>File isn't in <code>.github/workflows/</code>, or YAML indentation is wrong</td><td>Check the path. YAML uses spaces, never tabs.</td></tr>
-    <tr><td>"No such file or directory"</td><td>Forgot to download the code</td><td>First step: <code>uses: actions/checkout@v5</code></td></tr>
-    <tr><td>Blank page after deploy</td><td>App expects <code>/</code> but Pages serves <code>/repo-name/</code></td><td>Set the base path: Vite <code>--base</code>, Next <code>basePath</code>, Flutter <code>--base-href</code></td></tr>
-    <tr><td>Cron didn't run at 9 AM</td><td>Cron is always UTC</td><td>9:00 IST = <code>30 3 * * *</code></td></tr>
-    <tr><td>"Resource not accessible by integration"</td><td>The token doesn't have that permission</td><td>Add the right <code>permissions:</code> block</td></tr>
-    <tr><td>Secret is empty</td><td>Secrets aren't passed to PRs from forks, or the name is misspelled</td><td>Check the exact name in Settings → Secrets</td></tr>
-    <tr><td>Runs are slow</td><td>Reinstalling everything every time</td><td>Turn on <code>cache:</code> in <code>setup-node</code> / <code>setup-python</code>, and add path filters</td></tr>
-    <tr><td>Two deploys fight each other</td><td>Two pushes in quick succession</td><td>Add a <code>concurrency:</code> group</td></tr>
-  </table></div>
+<!-- ============================ FAQ ============================ -->
+<section id="faq"><div class="wrap">
+  <div class="kicker">it broke 😭</div>
+  <h2>Red ✗? Read this.</h2>
+  <p class="sub">Open the failed step's log first. It's almost always one of these.</p>
+  <div class="faq" id="faqlist"></div>
 </div></section>
 
-<!-- ============================ GLOSSARY ============================ -->
-<section id="glossary"><div class="wrap">
-  <div class="kicker">08 / glossary</div>
-  <h2>Every word, one line each.</h2>
-  <p class="sub">Bookmark this. You'll come back to it.</p>
-  <dl class="gl" id="gl"></dl>
-</div></section>
+<footer class="mega">
+  <div class="wrap">
+    <div class="mega-cta">
+      <div>
+        <div class="eyebrow" style="color:#bdbab3">Techyzncode · studio + school</div>
+        <h2>Ship it. <em>Automatically.</em></h2>
+        <p>Need a website, app or CI/CD pipeline built properly? We build it, and teach your team how it works.</p>
+      </div>
+      <div class="mega-btns">
+        <a class="mbtn primary" href="https://techyzncode.com">Visit techyzncode.com →</a>
+        <a class="mbtn" href="mailto:hello@techyzncode.com">hello@techyzncode.com</a>
+      </div>
+    </div>
 
-<footer><div class="wrap">
-  <span>Deployed by lesson 07 · commit <b>{{COMMIT}}</b> · {{DATE}}</span>
-  <span>Made by <a href="https://techyzncode.com">Techyzncode</a>: full-stack, AI &amp; system design, taught simply · <a href="https://github.com/Techyzncode">More repos</a></span>
-</div></footer>
+    <div class="mega-cols">
+      <div>
+        <h4>This course</h4>
+        <a href="#basics">The basics</a><a href="#steps">12-step setup</a><a href="#hood">Under the hood</a><a href="#roadmap">Roadmap</a>
+        <a href="#anatomy">Workflow anatomy</a><a href="#stacks">Stack pipelines</a><a href="#hosting">Where to host</a><a href="#practices">Best practices</a><a href="#glossary">Glossary</a>
+      </div>
+      <div>
+        <h4>Open-source repos</h4>
+        <a href="https://github.com/Techyzncode/github-actions-guide">github-actions-guide</a>
+        <a href="https://github.com/Techyzncode/flutter-ui-designs">flutter-ui-designs</a>
+        <a href="https://github.com/Techyzncode/python-scripts">python-scripts</a>
+        <a href="https://github.com/Techyzncode/AI-prompts-techyzncode">AI-prompts</a>
+        <a href="https://github.com/Techyzncode/Boinky">Boinky</a>
+        <a href="https://github.com/Techyzncode">All repos ↗</a>
+      </div>
+      <div>
+        <h4>Live demos</h4>
+        <a href="https://techyzncode.github.io/flutter-ui-designs/">Flutter UI gallery</a>
+        <a href="https://techyzncode.github.io/python-scripts/">Uptime status page</a>
+        <a href="https://github.com/Techyzncode/github-actions-guide/actions">This repo's live runs</a>
+        <h4 style="margin-top:22px">Our products</h4>
+        <a href="https://zenhabicto.com">Zenhabicto</a>
+        <a href="https://focusburg.com">Focusburg</a>
+      </div>
+      <div>
+        <h4>Learn more</h4>
+        <a href="https://techyzncode.com">Free roadmaps</a>
+        <a href="https://techyzncode.com">Daily blogs</a>
+        <a href="https://techyzncode.com">Write for us</a>
+        <a href="https://techyzncode.com">Campus Ambassador</a>
+        <h4 style="margin-top:22px">Follow</h4>
+        <div class="socials">
+          <a href="https://instagram.com/techyzncode" aria-label="Instagram">IG</a>
+          <a href="https://www.linkedin.com/company/techyzncode" aria-label="LinkedIn">in</a>
+          <a href="https://x.com/techyzncode" aria-label="X">𝕏</a>
+          <a href="https://youtube.com/@techyzncode" aria-label="YouTube">▶</a>
+          <a href="https://github.com/Techyzncode" aria-label="GitHub">GH</a>
+        </div>
+      </div>
+    </div>
+
+    <a class="wordmark" href="https://techyzncode.com" aria-label="techyzncode.com">TECHYZNCODE</a>
+    <div class="mega-bottom">
+      <span>© 2026 Techyzncode · Made in India 🇮🇳</span>
+      <span>Full-stack, AI &amp; system design, taught simply.</span>
+      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
 
 <script>
 const REPO = 'https://github.com/Techyzncode/github-actions-guide/blob/main/';
@@ -339,16 +631,12 @@ STAGES.forEach((s, i) => {
   el.className = 'stage reveal' + (done[i] ? ' done' : '');
   const link = s.link ? (s.link.startsWith('#') ? s.link : REPO + s.link) : null;
   el.innerHTML = `
-    <div class="dot">${String(i + 1).padStart(2, '0')}</div>
-    <div class="card">
-      <div class="head"><h3>${s.t}</h3><span class="lvl ${s.lvl}">${s.l}</span></div>
-      <p>${s.p}</p>
-      <ul>${s.pts.map(p => `<li>${p.replace(/(\$\{\{[^}]*\}\}|\$[A-Z_]+|[a-z_\-]+:(?=\s|$))/g, '<code>$1</code>')}</li>`).join('')}</ul>
-      <div class="foot">
-        ${s.chips.map(c => `<span class="chip">${c}</span>`).join('')}
-        ${link ? `<a class="try" href="${link}">${s.link.startsWith('#') ? 'Go to section →' : 'Open the lesson →'}</a>` : ''}
-        <label class="mark"><input type="checkbox" ${done[i] ? 'checked' : ''}> Done</label>
-      </div>
+    <div class="tile-top"><span class="dot">${String(i + 1).padStart(2, '0')}</span><span class="lvl ${s.lvl}">${s.l}</span></div>
+    <h3>${s.t}</h3>
+    <p>${s.p}</p>
+    <div class="foot">
+      ${link ? `<a class="try" href="${link}">${s.link.startsWith('#') ? 'Go →' : 'Open lesson →'}</a>` : '<span></span>'}
+      <label class="mark"><input type="checkbox" ${done[i] ? 'checked' : ''}> done</label>
     </div>`;
   el.querySelector('input').addEventListener('change', e => {
     done[i] = e.target.checked; el.classList.toggle('done', e.target.checked); save(); renderProgress();
@@ -396,7 +684,7 @@ const ANAT = [
   ['    steps:', 'steps:', 'The deploy steps.'],
   ['      - uses: actions/deploy-pages@v4', 'deploy-pages', 'Takes the artifact from the build job and makes it live. Done: your site is updated.'],
 ];
-const code = document.getElementById('anatomy-code');
+const code = document.getElementById('anatomy-code') || document.createElement('pre');
 function hl(s){
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')
     .replace(/(#.*)$/, '<span class="tok-c">$1</span>')
@@ -538,7 +826,221 @@ const GL = [
   ['Concurrency','Groups runs so only one (or the newest) runs at a time.'],
   ['Reusable workflow','A workflow other workflows call with uses: and on: workflow_call.'],
 ];
-document.getElementById('gl').innerHTML = GL.map(([t,d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
+(document.getElementById('gl') || {}).innerHTML = GL.map(([t,d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
+
+/* ---------------- v3: 3D hero ---------------- */
+(function(){
+  const stack = document.getElementById('stack3d'); if (!stack) return;
+  const layers = [...stack.querySelectorAll('.layer')];
+  const GAP = 52;
+  layers.forEach((l, i) => { l.style.transform = `translateZ(${i * GAP}px)`; });
+  const packet = document.getElementById('packet'), cap = document.getElementById('cap');
+  const names = ['event', 'workflow', 'job on a runner', 'steps', 'artifact', 'deploy ✓'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0;
+  function tick(){
+    layers.forEach((l, k) => l.classList.toggle('lit', k === i));
+    packet.style.transition = 'transform .9s cubic-bezier(.6,0,.2,1)';
+    packet.style.transform = `translateZ(${i * GAP + 14}px)`;
+    cap.textContent = names[i];
+    i = (i + 1) % layers.length;
+  }
+  tick(); if (!reduce) setInterval(tick, 1400);
+  // Tilt the whole stack with the mouse (desktop only).
+  const scene = document.getElementById('scene');
+  scene.addEventListener('mousemove', e => {
+    const r = scene.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    stack.style.transform = `rotateX(${58 - y * 14}deg) rotateZ(${-38 + x * 18}deg)`;
+  });
+  scene.addEventListener('mouseleave', () => stack.style.transform = '');
+})();
+
+/* ---------------- v3: basics flip cards ---------------- */
+const BASICS = [
+  ['📜','Workflow','A YAML file that says WHEN to run and WHAT to do.','The <b>recipe card</b> pinned on the kitchen wall. One card per dish.','.github/workflows/ci.yml'],
+  ['🔔','Event','The thing that starts a workflow: push, PR, timer, button.','A <b>customer placing an order</b>. No order, no cooking.','on: [push, pull_request]'],
+  ['🧑‍🍳','Job','A group of steps that runs on ONE machine.','A <b>kitchen station</b>: grill, salad, dessert. Stations work at the same time.','jobs:\n  test:\n  deploy:'],
+  ['🖥️','Runner','The fresh computer (VM) that runs a job.','A <b>spotless kitchen</b> for every order. Wiped clean after, every single time.','runs-on: ubuntu-latest'],
+  ['🪜','Step','One command or one action, run in order.','A <b>line in the recipe</b>: chop, fry, plate. If one fails, the dish stops.','- run: npm test'],
+  ['🧩','Action','A reusable, pre-built step someone published.','A <b>ready-made sauce</b> from the store. Don\'t make ketchup from scratch.','- uses: actions/checkout@v5'],
+  ['📦','Artifact','Files a run produces and keeps: builds, reports, APKs.','The <b>takeaway box</b>. The dish is packed and handed to the next station, or to you.','uses: actions/upload-artifact@v4'],
+  ['🥫','Cache','Files reused between runs to save time.','The <b>pantry</b>. Ingredients kept from yesterday so you don\'t shop again.','with:\n  cache: npm'],
+  ['🔐','Secret','An encrypted value like an API key. Hidden in logs.','The <b>safe</b> with the card-machine PIN. Cooks can use it, never read it out.','${{ secrets.API_KEY }}'],
+  ['🔗','needs','Makes one job wait for another to succeed.','<b>Don\'t serve before it\'s cooked.</b> The waiter waits for the chef.','deploy:\n  needs: build'],
+  ['🎛️','Matrix','Runs one job many times with different settings.','<b>Cooking the same dish</b> for veg, vegan and gluten-free, all at once.','matrix:\n  node: [20, 22]'],
+  ['🌍','Environment','A named deploy target with its own rules and secrets.','The <b>dining room</b>. Staging = family tasting, production = real customers.','environment: production'],
+];
+document.getElementById('flips').innerHTML = BASICS.map(([e,t,d,a,c]) => `
+  <div class="flip reveal" tabindex="0"><div class="in">
+    <div class="face front"><div class="em">${e}</div><h3>${t}</h3><p>${d}</p><small>flip for the analogy ↻</small></div>
+    <div class="face back"><div class="an">${a}</div><code>${esc(c)}</code></div>
+  </div></div>`).join('');
+document.querySelectorAll('.flip').forEach(f => {
+  f.addEventListener('click', () => f.classList.toggle('on'));
+  f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.classList.toggle('on'); } });
+});
+
+/* ---------------- v3: step deck ---------------- */
+const STEPS = [
+  {t:'Create (or open) a repository', why:'Workflows live inside a repo. Any repo works, even an empty one.',
+   todo:['github.com → <b>New repository</b>','Name it, tick "Add a README", click <b>Create</b>','Already have a project? Just open it'],
+   mock:`<div class="mock"><div class="row">📁 <span class="path">techyzncode / <b>my-first-pipeline</b></span><span class="muted">Public</span></div><div class="row">📄 README.md<span class="muted">Initial commit</span></div></div>`},
+  {t:'Create the workflow file', why:'GitHub only looks in ONE folder: .github/workflows/. A file anywhere else is ignored.',
+   todo:['Click <b>Add file → Create new file</b>','Type the name <code>.github/workflows/ci.yml</code>','Each "/" you type creates a folder automatically'],
+   mock:`<div class="mock"><div class="row"><span class="path">my-first-pipeline / .github / workflows / <b>ci.yml</b></span></div><div class="row" style="color:var(--muted)">💡 the dot in <code>.github</code> matters</div></div>`},
+  {t:'Write the trigger (on:)', why:'"on" answers WHEN. Start with push plus a manual button so you can re-run anytime.',
+   todo:['Give it a name','Add <code>push</code> and <code>workflow_dispatch</code>'],
+   code:`name: CI\n\non:\n  push:                 # every push\n  workflow_dispatch:    # "Run workflow" button`},
+  {t:'Add a job and its runner', why:'A job is a list of steps on one machine. runs-on picks the machine.',
+   todo:['Add <code>jobs:</code>, then a job id like <code>test</code>','Choose <code>ubuntu-latest</code> (fastest, cheapest)'],
+   code:`jobs:\n  test:\n    runs-on: ubuntu-latest`},
+  {t:'Add the steps', why:'The runner is EMPTY. Step 1 is always "download my code", then install tools, then run commands.',
+   todo:['<code>actions/checkout</code> downloads your repo','<code>setup-node</code> installs Node (with cache)','<code>run:</code> lines are normal terminal commands'],
+   code:`    steps:\n      - uses: actions/checkout@v5\n      - uses: actions/setup-node@v5\n        with:\n          node-version: 22\n          cache: npm\n      - run: npm ci\n      - run: npm test`},
+  {t:'Commit, and the event fires', why:'The moment you commit, GitHub creates a push event and finds every workflow that listens to it.',
+   todo:['Click <b>Commit changes</b> (or git push from your laptop)','Nothing else to do, it starts by itself'],
+   mock:`<div class="mini">$ git add .github/workflows/ci.yml\n$ git commit -m "Add CI"\n$ git push\n<span style="color:#f4a77f">→ push event sent to GitHub Actions</span></div>`},
+  {t:'Watch it run', why:'The Actions tab shows every run. Yellow = running, green = passed, red = failed.',
+   todo:['Open the <b>Actions</b> tab','Click the run → click the job','Expand any step to read its live log'],
+   mock:`<div class="mock"><div class="row"><span class="st y"></span><b>Add CI</b><span class="muted">CI #1 · running 0:14</span></div><div class="row"><span class="st g">✓</span>Set up job</div><div class="row"><span class="st g">✓</span>Run actions/checkout@v5</div><div class="row"><span class="st y"></span>Run npm test</div></div>`},
+  {t:'Fix a red ✗', why:'Failures are normal. The log tells you exactly which step and which line broke.',
+   todo:['Click the red step and read the <b>last 20 lines</b>','Reproduce locally (same command), fix, push again','Every push = a new run, so you\'ll see it turn green'],
+   mock:`<div class="mock"><div class="row"><span class="st r">✕</span><b>Run npm test</b><span class="muted">exit code 1</span></div><div class="mini" style="margin-top:8px">FAIL  src/sum.test.js\n  ✕ adds 2 + 2 (3 ms)\n  Expected: 4   Received: 5</div></div>`},
+  {t:'Keep the build as an artifact', why:'The runner is deleted after the job. Upload anything you want to keep, like the built site or an APK.',
+   todo:['Add a build step','Upload the output folder with <code>upload-artifact</code>','Download it from the run\'s summary page'],
+   code:`      - run: npm run build\n      - uses: actions/upload-artifact@v4\n        with:\n          name: website\n          path: dist`},
+  {t:'Deploy to GitHub Pages', why:'Same idea, but instead of a download, the files go live on a free URL.',
+   todo:['<b>Settings → Pages → Source: GitHub Actions</b>','Add <code>permissions</code> + a <code>deploy</code> job that <code>needs: test</code>','Copy the full version from the "Your stack" section below'],
+   mock:`<div class="mock"><div class="row"><span class="st g">✓</span><b>deploy</b><span class="muted">github-pages</span></div><div class="row">🌐 <span class="path">https://techyzncode.github.io/<b>my-first-pipeline</b>/</span></div></div>`},
+  {t:'Add a status badge', why:'A live ✓ in your README tells visitors (and clients) the project is healthy.',
+   todo:['Actions → your workflow → <b>⋯ → Create status badge</b>','Paste the markdown at the top of README.md'],
+   code:`![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)`},
+  {t:'Protect main', why:'The final boss: broken code can no longer be merged, because CI must pass first.',
+   todo:['<b>Settings → Branches → Add rule</b> for <code>main</code>','Tick <b>Require status checks to pass</b> → pick <code>test</code>','Now every PR shows ✓/✗ before the Merge button unlocks'],
+   mock:`<div class="mock"><div class="row"><span class="st g">✓</span>CI / test (pull_request)<span class="muted">Required</span></div><div class="row" style="justify-content:center;background:var(--ok);color:#fff;font-weight:700">Merge pull request</div></div>`},
+];
+(function(){
+  const deck = document.getElementById('deck'), list = document.getElementById('slist');
+  let cur = 0;
+  STEPS.forEach((s, i) => {
+    const b = document.createElement('button'); b.className = 'sbtn';
+    b.innerHTML = `<i>${String(i + 1).padStart(2, '0')}</i>${s.t}`;
+    b.onclick = () => go(i); list.appendChild(b);
+    const c = document.createElement('article'); c.className = 'scard';
+    c.innerHTML = `<div class="sn">STEP ${String(i + 1).padStart(2, '0')} / ${STEPS.length}</div><h3>${s.t}</h3><p class="why">${s.why}</p>
+      <ol>${s.todo.map(x => '<li>' + x + '</li>').join('')}</ol>
+      ${s.code ? `<div class="mini">${yamlHl(s.code)}</div>` : ''}${s.mock || ''}`;
+    deck.appendChild(c);
+  });
+  const cards = [...deck.children], btns = [...list.children];
+  function go(n){
+    cur = Math.max(0, Math.min(STEPS.length - 1, n));
+    cards.forEach((c, i) => {
+      const d = i - cur;
+      if (d < 0) { c.style.transform = 'translateX(-30%) rotateY(28deg) scale(.9)'; c.style.opacity = 0; c.style.pointerEvents = 'none'; c.style.zIndex = 0; }
+      else { c.style.transform = `translateY(${-d * 26}px) translateZ(${-d * 110}px)`; c.style.opacity = d > 3 ? 0 : 1 - d * .28; c.style.pointerEvents = d ? 'none' : 'auto'; c.style.zIndex = 100 - d; }
+      c.setAttribute('aria-hidden', d !== 0);
+    });
+    btns.forEach((b, i) => { b.classList.toggle('on', i === cur); b.classList.toggle('past', i < cur); });
+    document.getElementById('scount').textContent = (cur + 1) + ' / ' + STEPS.length;
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').textContent = cur === STEPS.length - 1 ? 'Done 🎉' : 'Next step →';
+  }
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('next').onclick = () => go(cur === STEPS.length - 1 ? 0 : cur + 1);
+  document.addEventListener('keydown', e => {
+    const r = deck.getBoundingClientRect();
+    if (r.top > innerHeight || r.bottom < 0) return;   // only when the deck is on screen
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+  go(0);
+})();
+
+/* ---------------- v3: under the hood ---------------- */
+const HOOD = [
+  ['You push','Your commits reach GitHub.','You run <em>git push</em>. GitHub stores the new commits on the branch.',
+    ['$ git push origin main','  → 3 objects, 412 bytes','  → main: a1b2c3d..e9f8a7b']],
+  ['An event is created','A "push" event with all the details.','GitHub creates a <em>push event</em>: who pushed, which branch, which commit. This is the same payload webhooks receive.',
+    ['event: push','  ref: refs/heads/main','  sha: e9f8a7b  actor: techyzncode']],
+  ['Workflows are matched','Which .yml files care about this?','Actions reads <em>.github/workflows/*.yml at that exact commit</em> and keeps the ones whose <em>on:</em> (and branch/path filters) match.',
+    ['scan .github/workflows/','  ci.yml        on: push        ✓ match','  release.yml   on: tags v*     ✗ skip']],
+  ['A run is planned','Jobs, needs-graph and matrix expanded.','A <em>workflow run</em> gets an ID. Jobs are laid out by their <em>needs:</em>. A matrix of 3 versions becomes 3 separate jobs.',
+    ['run #128 created','  jobs: test(node 20) test(node 22) deploy','  deploy needs → test']],
+  ['Jobs wait in a queue','Each job waits for a free runner.','Every job is queued until a runner with the right label (<em>ubuntu-latest</em>) is free. Usually seconds.',
+    ['queue: test(node 20) → waiting for ubuntu-latest','queue: test(node 22) → waiting for ubuntu-latest']],
+  ['A fresh VM boots','A brand-new machine, just for you.','GitHub starts a <em>new virtual machine</em> from an image that already has Git, Node, Python, Docker… The runner app inside connects back and receives the job plus a short-lived <em>GITHUB_TOKEN</em>.',
+    ['Runner image: ubuntu-24.04','Operating System: Ubuntu 24.04 LTS','GITHUB_TOKEN permissions: contents read']],
+  ['Actions are downloaded','Every uses: is fetched first.','Before any step runs, each <em>uses:</em> action is downloaded at the version you pinned (e.g. <em>@v5</em>).',
+    ['Download action repository actions/checkout@v5','Download action repository actions/setup-node@v5']],
+  ['Steps execute','One by one, logs streamed live.','Each <em>run:</em> starts a fresh shell. Env vars are set, secrets are masked as <em>***</em>, and output streams to your browser live. A non-zero exit code stops the job.',
+    ['▶ Run npm ci   added 312 packages in 6s','▶ Run npm test','  ✓ 24 tests passed (1.8s)']],
+  ['Artifacts & cache saved','Files leave the VM before it dies.','Anything in <em>upload-artifact</em> or <em>actions/cache</em> is uploaded to GitHub storage, so later jobs, later runs or you can get it.',
+    ['Uploading artifact "website" (1.2 MB)… done','Cache saved: npm-Linux-4f2a…']],
+  ['Status is reported','✓ on the commit, badges, emails.','The job result becomes a <em>check run</em> on the commit and PR. Badges update. Failures email you. Deploy jobs record a <em>deployment</em> with the live URL.',
+    ['✓ CI / test (node 20)  42s','✓ CI / test (node 22)  39s','✓ deploy → https://techyzncode.github.io/app/']],
+  ['The VM is destroyed','Wiped. Next run starts clean.','The machine is <em>deleted</em>: files, installs, everything. That\'s why runs are reproducible, and why you need artifacts and cache.',
+    ['Cleaning up orphan processes','Job completed. Runner released.','<span class="g">Run #128 succeeded in 1m 12s</span>']],
+];
+(function(){
+  const rail = document.getElementById('rail'), det = document.getElementById('hdetail'), log = document.getElementById('hlog');
+  HOOD.forEach((h, i) => {
+    const n = document.createElement('div'); n.className = 'hn';
+    n.innerHTML = `<i>${String(i + 1).padStart(2, '0')}</i><div><b>${h[0]}</b><small>${h[1]}</small></div>`;
+    n.onclick = () => { stop(); show(i, true); };
+    rail.appendChild(n);
+  });
+  const nodes = [...rail.children];
+  let timer = null, at = -1;
+  function show(i, single){
+    at = i;
+    nodes.forEach((n, k) => { n.classList.toggle('on', k === i); n.classList.toggle('done', k < i); });
+    det.innerHTML = `<b>${String(i + 1).padStart(2, '0')} · ${HOOD[i][0]}</b>${HOOD[i][2]}`;
+    const lines = HOOD[i][3].map(l => (l.startsWith('<') ? l : '<span class="' + (/✓|done|succeeded/.test(l) ? 'g' : /^(event|run|queue|scan)/.test(l) ? 'o' : 'w') + '">' + esc(l) + '</span>'));
+    if (single) log.innerHTML = '';
+    log.innerHTML += `<span class="o">## [${String(i + 1).padStart(2, '0')}] ${esc(HOOD[i][0])}</span>\n` + lines.join('\n') + '\n\n';
+    log.scrollTop = log.scrollHeight;
+  }
+  function stop(){ clearInterval(timer); timer = null; document.getElementById('hplay').textContent = '▶ Play a run'; }
+  document.getElementById('hplay').onclick = () => {
+    if (timer) return stop();
+    if (at >= HOOD.length - 1 || at < 0) { log.innerHTML = ''; at = -1; }
+    document.getElementById('hplay').textContent = '⏸ Pause';
+    show(at + 1);
+    timer = setInterval(() => { if (at >= HOOD.length - 1) return stop(); show(at + 1); }, 1700);
+  };
+  document.getElementById('hreset').onclick = () => { stop(); at = -1; log.innerHTML = ''; nodes.forEach(n => n.classList.remove('on', 'done')); det.innerHTML = '<b>Press play ▶</b>Click any stage on the left, or play the whole run.'; };
+  // Auto-play once when the section scrolls into view.
+  const auto = new IntersectionObserver(es => { if (es[0].isIntersecting && at < 0) { document.getElementById('hplay').click(); auto.disconnect(); } }, {threshold:.35});
+  auto.observe(document.getElementById('hood'));
+})();
+
+/* ---------------- hosting tiles ---------------- */
+const HOSTS = [
+  ['🌐','Static site / portfolio','GitHub Pages','free + HTTPS + custom domain','lime'],
+  ['⚛️','React / Vite app','GitHub Pages','set the base path, deploy dist/','sky'],
+  ['▲','Next.js with SSR','Vercel','made by the Next.js team','lilac'],
+  ['💙','Flutter web','Pages or Firebase','it\'s a static bundle','sky'],
+  ['📱','Android / iOS app','Play Store / App Store','testers → Firebase App Distribution','peach'],
+  ['🟩','Node / Python API','Render · Railway · Fly.io','push image → deploy hook','lime'],
+  ['🟪','.NET API','Azure App Service','OIDC login, no stored keys','lilac'],
+  ['⏰','Cron scripts & bots','GitHub Actions itself','on: schedule, free compute','peach'],
+];
+(document.getElementById('hosttiles') || {}).innerHTML = HOSTS.map(([e,w,h,n,c]) => `<div class="htile ${c} reveal"><div class="he">${e}</div><small>${w}</small><b>${h}</b><span>${n}</span></div>`).join('');
+
+/* ---------------- FAQ ---------------- */
+const FAQ = [
+  ['My workflow never starts','The file must be in <code>.github/workflows/</code> exactly, and YAML must use spaces, never tabs. Check the Actions tab for a yellow "invalid workflow" warning.'],
+  ['"No such file or directory"','The runner starts empty. Add <code>- uses: actions/checkout@v5</code> as your first step.'],
+  ['Deployed, but the page is blank','Your app expects <code>/</code> but Pages serves <code>/repo-name/</code>. Set the base path: Vite <code>--base</code>, Next <code>basePath</code>, Flutter <code>--base-href</code>.'],
+  ['My 9 AM cron ran at 2:30 PM','Cron is always UTC. 9:00 IST is <code>30 3 * * *</code>.'],
+  ['"Resource not accessible by integration"','The token is read-only by default. Add the exact <code>permissions:</code> you need, like <code>pages: write</code> or <code>packages: write</code>.'],
+  ['My secret is empty','Check the exact name in Settings → Secrets. Secrets are also not given to pull requests from forks (on purpose).'],
+  ['Runs are super slow','Turn on <code>cache: npm</code> / <code>cache: pip</code> in the setup action and add <code>paths:</code> filters so docs-only commits don\'t run everything.'],
+  ['Two deploys fight each other','Add <code>concurrency: { group: pages }</code> so only one runs at a time.'],
+];
+(document.getElementById('faqlist') || {}).innerHTML = FAQ.map(([q,a], i) => `<details class="qa reveal" ${i ? '' : 'open'}><summary>${q}<i>+</i></summary><p>${a}</p></details>`).join('');
 
 /* ---------------- Reveal on scroll + active nav ---------------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
